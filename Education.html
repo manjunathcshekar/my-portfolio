@@ -162,5 +162,29 @@
             document.getElementById('year').textContent = new Date().getFullYear();
         })();
     </script>
+<script>
+(function(){
+  // Only run for touch-capable devices to avoid double-handling with mouse hover
+  if (!('ontouchstart' in window)) return;
+
+  const cards = document.querySelectorAll('.education-card');
+
+  cards.forEach(card => {
+    card.addEventListener('click', function (e) {
+      // if the card contains a real clickable element (like an <a>), let it work normally
+      const anchor = e.target.closest('a');
+      if (anchor) return;
+
+      // toggle active state on tap
+      this.classList.toggle('is-active');
+    });
+
+    // optional: close when tapping outside the card
+    document.addEventListener('click', (ev) => {
+      if (!card.contains(ev.target)) card.classList.remove('is-active');
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -668,3 +668,29 @@ input[type="text"], textarea {
   .project-card h3 { font-size: 1.1rem; }
   .project-desc { font-size: .9rem; }
 }
+/* --- mobile-friendly 'active' state for touch devices --- */
+.education-card.is-active .card-content,
+.education-card.is-active:focus-within .card-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.education-card.is-active .card-bg,
+.education-card.is-active:focus-within .card-bg {
+  opacity: 1;
+}
+
+.education-card.is-active .card-logo,
+.education-card.is-active:focus-within .card-logo {
+  transform: translateY(-80px);
+}
+
+.education-card.is-active .card-logo img,
+.education-card.is-active:focus-within .card-logo img {
+  transform: scale(0.85);
+}
+
+/* Make sure focus styles still work for keyboard users */
+.education-card:focus {
+  outline: none;
+}
